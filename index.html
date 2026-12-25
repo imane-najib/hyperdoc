@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imane Najib hyperdoc</title>
+<meta name="claude:search" content="A one-screen student hyperdoc: a dark circle named Hyperdoc with a moving blue ring and eight icon tiles turning around it, to a resume, portfolio, job application, video CV, project pitch, hyperdoc video, LinkedIn and GitHub. Hovering a link stops the orbit and describes it; dragging spins the wheel. Midnight blue with violet and cyan, modern. Also a link hub, orbit menu or e-portfolio.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap"><link rel="stylesheet" href="style.css">
+<style>
+body{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden auto;background:radial-gradient(45% 50% at 8% 95%,hsl(calc(var(--h) + 40) 70% 60%/.2),transparent),radial-gradient(45% 55% at 95% 5%,hsl(var(--h) 65% 55%/.2),transparent),var(--bg)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;padding:14px clamp(18px,4vw,44px)}header h1{font-size:24px}header p{color:var(--soft);text-align:right}footer{color:var(--soft);justify-content:center;flex-wrap:wrap;text-align:center}footer .btn{min-height:44px;padding:8px 20px;min-width:104px;background:none;color:var(--ink);border-color:currentColor}footer .btn:hover{background:var(--c);color:#fff}
+#orbit{--s:min(96vw,calc(100vh - 160px),780px);--n:calc(var(--s)*.2);width:var(--s);height:var(--s);min-width:330px;min-height:330px;margin:auto;position:relative;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#orbit.drag{cursor:grabbing}
+.ring{position:absolute;inset:12%;border-radius:50%;border:2px dashed #7f8fe0;opacity:.45;animation:r 90s linear infinite reverse}@keyframes r{to{rotate:360deg}}
+.hub{position:absolute;inset:30.5%;z-index:1;border-radius:50%;color:var(--ink);display:grid;place-content:center;text-align:center;gap:6px;padding:7%;background:var(--card);box-shadow:0 26px 60px #0007}
+.hub::before{content:"";position:absolute;inset:-13px;z-index:-1;border-radius:50%;background:conic-gradient(var(--k1),var(--k2),var(--k3),var(--k1));animation:r 9s linear infinite}.hub::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:var(--card)}
+.hub{--k1:hsl(var(--h) 80% 34%);--k2:hsl(calc(var(--h) + 45) 85% 52%);--k3:hsl(calc(var(--h) - 40) 70% 62%);isolation:isolate}
+.hub b{font-size:clamp(20px,calc(var(--s)*.056),44px);font-weight:600;line-height:1.05;letter-spacing:-.025em}.hub span{color:var(--soft);font-size:clamp(13px,calc(var(--s)*.023),18px);line-height:1.3}
+#orbit a{position:absolute;left:50%;top:50%;z-index:2;width:var(--n);height:var(--n);margin:calc(var(--n)/-2);display:grid;align-content:center;justify-items:center;gap:7px;text-align:center;text-decoration:none;font-weight:500;font-size:clamp(13px,calc(var(--s)*.024),18px);line-height:1.12;white-space:nowrap;will-change:transform;border-radius:24px}
+#orbit i{display:grid;place-items:center;width:58%;aspect-ratio:1;border-radius:32%;background:linear-gradient(145deg,hsl(var(--a) 74% 48%),hsl(var(--a) 78% 32%));box-shadow:0 12px 24px #0006,inset 0 1px 0 #fff6;transition:transform .25s cubic-bezier(.3,1.6,.6,1)}#orbit a svg{width:50%;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#orbit a:hover i,#orbit a:focus-visible i{transform:scale(1.24) rotate(-6deg)}#orbit em{font-style:normal;background:var(--bg);border-radius:99px;padding:3px 9px}#orbit a:hover em,#orbit a:focus-visible em{background:var(--c);color:#fff}
+@media(max-width:560px){header{padding-block:12px}header h1{white-space:nowrap}header p{font-size:15px;line-height:1.3}#orbit em{padding:2px 5px;white-space:normal}}
+</style></head><body>
+<header><h1>Imane Najib</h1><p>Software engineering student, ENSET Mohammedia</p></header>
+<main id="orbit" aria-label="Hyperdoc links"><div class="ring"></div><div class="hub" aria-live="off"><b id="ht">Hyperdoc</b><span id="hd">Choose a link</span></div></main>
+<footer><span>Click an icon to open it, or drag to turn the wheel.</span><button class="btn alt" id="stop" aria-pressed="false">Pause</button></footer>
+<script>{
+// name, note shown in the centre, address, icon. To change a link, edit it here.
+const links=[
+['Resume','My education, experience and skills','resume.html','<path d="M6 2h9l4 4v16H6zM9.500 9h6M9.500 13h6M9.500 17h4"/>'],
+['Portfolio','My website and my projects','https://imane-najib.github.io/mon-portfolio/','<rect x="2.500" y="4" width="19" height="16" rx="2"/><path d="M2.500 9h19M6 6.500h.01M9 6.500h.01"/>'],
+['Job application','A real offer and my cover letter','application.html','<rect x="2.500" y="7" width="19" height="13" rx="2"/><path d="M8.500 7V4h7v3M2.500 13h19"/>'],
+['Video CV','I present my resume','https://drive.google.com/file/d/1zgd77UnWw5BF7BjhYYl0J0NyuTAf5RrG/view','<circle cx="12" cy="12" r="9.500"/><path d="M10 8l6 4-6 4z"/>'],
+['Project pitch','I present my project','https://drive.google.com/file/d/134wibG4seWejPiTXelfnazsQ67y5SoPf/view','<path d="M3 4h18v12H3zM12 16v5M8 21h8M8 12l3-3 2 2 3-3"/>'],
+['Hyperdoc video','I present my hyperdoc','https://drive.google.com/file/d/1kgsd899-JS8bR-ycDPds70RJ7MGhNNuE/view','<rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10.500l7-3.500v10l-7-3.500"/>'],
+['LinkedIn','My professional profile','https://www.linkedin.com/in/imane-najib-bb15b22a0/','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.500-7.500 8-7.500s8 2.500 8 7.500"/>'],
+['GitHub','My code','https://github.com/imane-najib','<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 4l-3 16"/>']];
+const $=i=>document.getElementById(i),o=$('orbit');
+o.insertAdjacentHTML('beforeend',links.map((l,n)=>`<a draggable="false" href="${l[2]}" ${/^http/.test(l[2])?'target="_blank" rel="noopener"':''} style="--a:calc(var(--h) + var(--step)*${n})"><i><svg viewBox="0 0 24 24" aria-hidden="true">${l[3]}</svg></i><em>${l[0]}</em></a>`).join(''));
+const as=[...o.querySelectorAll('a')];let ang=-90,hold=false,off=matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,v=0,drag=null,moved=0;
+const place=()=>{const r=o.clientWidth*.395;as.forEach((a,i)=>{const t=(ang+i*360/as.length)*Math.PI/180;a.style.transform=`translate(${(Math.cos(t)*r).toFixed(2)}px,${(Math.sin(t)*r).toFixed(2)}px)`})};
+const say=i=>{$('ht').textContent=i<0?'Hyperdoc':links[i][0];$('hd').textContent=i<0?'Choose a link':links[i][1]};
+as.forEach((a,i)=>{a.onpointerenter=a.onfocus=()=>{hold=true;say(i)};a.onpointerleave=a.onblur=()=>{hold=false;say(-1)};a.onclick=e=>{if(moved>6)e.preventDefault()}});
+const at=e=>{const b=o.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)*180/Math.PI};
+o.onpointerdown=e=>{drag=at(e);moved=0;v=0};
+addEventListener('pointermove',e=>{if(drag===null)return;let n=at(e),d=n-drag;d=((d+540)%360)-180;drag=n;ang+=d;v=d;moved+=Math.hypot(e.movementX,e.movementY);if(moved>6)o.classList.add('drag');place()});
+const up=()=>{drag=null;o.classList.remove('drag');hold=false};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+const lab=()=>{$('stop').textContent=off?'Turn':'Pause';$('stop').setAttribute('aria-pressed',off)};$('stop').onclick=()=>{off=!off;v=0;lab()};lab();
+const tick=t=>{const dt=Math.min(50,t-last);last=t;if(drag===null){if(Math.abs(v)>.02){ang+=v;v*=.95}if(!off&&!hold)ang+=dt*.0075;place()}requestAnimationFrame(tick)};
+addEventListener('resize',place);place();requestAnimationFrame(tick);
+}</script></body></html>
